@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>英文單字練習</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p>Vocabulary Practice</p>
+        <h1>英文單字練習</h1>
+      </div>
+      <button id="clearAllBtn" class="ghost">清空題庫</button>
+    </header>
+
+    <main class="app">
+      <section class="panel">
+        <div class="panel-title">
+          <h2>輸入題庫</h2>
+          <span id="wordCount">0 個單字</span>
+        </div>
+
+        <form id="wordForm" class="word-form">
+          <label>
+            課別
+            <input id="lessonInput" type="text" value="Lesson 1" required />
+          </label>
+          <label>
+            英文單字
+            <input id="englishInput" type="text" placeholder="例如：apple" required />
+          </label>
+          <label>
+            中文意思
+            <input id="meaningInput" type="text" placeholder="例如：蘋果" required />
+          </label>
+          <label class="full">
+            例句（可不填）
+            <input id="exampleInput" type="text" placeholder="例如：I eat an apple every day." />
+          </label>
+          <button class="primary full" type="submit">加入題庫</button>
+        </form>
+
+        <div class="bulk-box">
+          <div class="panel-title compact">
+            <h3>快速貼上</h3>
+            <button id="importBulkBtn" class="ghost small" type="button">批次加入</button>
+          </div>
+          <textarea id="bulkInput" rows="5" placeholder="每行一個單字：英文,中文,課別&#10;apple,蘋果,Lesson 1&#10;book,書,Lesson 1"></textarea>
+        </div>
+
+        <div id="bankList" class="bank-list empty">尚未加入單字</div>
+      </section>
+
+      <section class="panel quiz-panel">
+        <div class="panel-title">
+          <h2>測驗系統</h2>
+          <span id="quizStatus">尚未開始</span>
+        </div>
+
+        <div class="quiz-settings">
+          <label>
+            選擇課別
+            <select id="lessonFilter"></select>
+          </label>
+          <label>
+            題數
+            <input id="quizSize" type="number" min="1" value="10" />
+          </label>
+          <button id="startQuizBtn" class="primary" type="button">開始測驗</button>
+        </div>
+
+        <div id="quizBox" class="quiz-box empty">
+          請先在左側加入單字，再開始測驗。
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
